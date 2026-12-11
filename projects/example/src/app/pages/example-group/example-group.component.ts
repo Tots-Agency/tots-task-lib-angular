@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TotsListResponse } from '@tots/core';
 import { TotsActionTable } from '@tots/table';
 import { TotsDetailTaskModalConfig, TotsTaskService } from 'projects/tots/task/src/public-api';
 
 @Component({
-  selector: 'app-example-group',
-  templateUrl: './example-group.component.html',
-  styleUrls: ['./example-group.component.scss']
+    selector: 'app-example-group',
+    templateUrl: './example-group.component.html',
+    styleUrls: ['./example-group.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ExampleGroupComponent implements OnInit {
   

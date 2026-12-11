@@ -1,3 +1,5 @@
 <div class="task-extra-components">
-    <tots-print-extra-component-task *ngFor="let component of getComponents()" [config]="config" [component]="component"></tots-print-extra-component-task>
+  @for (component of getComponents(); track component) {
+    <tots-print-extra-component-task [config]="config" [component]="component"></tots-print-extra-component-task>
+  }
 </div>

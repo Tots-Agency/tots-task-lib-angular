@@ -1,5 +1,9 @@
-<div *ngIf="item.tags && item.tags.length > 0" class="tots-tags-task">
-    <div class="tots-tags-task__tag" *ngFor="let tag of item.tags" [ngStyle]="{'background-color': tag.tag?.color}">
+@if (item.tags && item.tags.length > 0) {
+  <div class="tots-tags-task">
+    @for (tag of item.tags; track tag) {
+      <div class="tots-tags-task__tag" [ngStyle]="{'background-color': $safeNavigationMigration(tag.tag?.color)}">
         <span>{{tag.tag?.title}}</span>
-    </div>
-</div>
+      </div>
+    }
+  </div>
+}

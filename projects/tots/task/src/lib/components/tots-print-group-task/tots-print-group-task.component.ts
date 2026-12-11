@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TotsListResponse } from '@tots/core';
 import { DateColumnComponent } from '@tots/date-column';
 import { MoreMenuColumnComponent, StringColumnComponent, TotsActionTable, TotsTableComponent, TotsTableConfig } from '@tots/table';
@@ -7,9 +7,11 @@ import { StatusTaskColumnComponent, TagsTaskColumnComponent } from '../../../pub
 import { TotsTask } from '../../entities/task';
 
 @Component({
-  selector: 'tots-print-group-task',
-  templateUrl: './tots-print-group-task.component.html',
-  styleUrls: ['./tots-print-group-task.component.scss']
+    selector: 'tots-print-group-task',
+    templateUrl: './tots-print-group-task.component.html',
+    styleUrls: ['./tots-print-group-task.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TotsPrintGroupTaskComponent implements OnInit {
 

@@ -1,30 +1,38 @@
 <div class="task-modal-container">
-    <div *ngIf="isLoading">Loading</div>
+  @if (isLoading) {
+    <div>Loading</div>
+  }
 
-    <div *ngIf="!isLoading" class="task-header">
-        <tots-assign-only-view-task *ngIf="config.disableAssign" [config]="config"></tots-assign-only-view-task>
-        <tots-extra-actions-task [config]="config" (clickAction)="clickAction($event)"></tots-extra-actions-task>
-        <div class="spacer"></div>
-        <tots-status-task [config]="config"></tots-status-task>
-        <button mat-flat-button (click)="onClickClose()" class="btn-close"><mat-icon>close</mat-icon></button>
+  @if (!isLoading) {
+    <div class="task-header">
+      @if (config.disableAssign) {
+        <tots-assign-only-view-task [config]="config"></tots-assign-only-view-task>
+      }
+      <tots-extra-actions-task [config]="config" (clickAction)="clickAction($event)"></tots-extra-actions-task>
+      <div class="spacer"></div>
+      <tots-status-task [config]="config"></tots-status-task>
+      <button mat-flat-button (click)="onClickClose()" class="btn-close"><mat-icon>close</mat-icon></button>
     </div>
+  }
 
-    <div *ngIf="!isLoading" class="task-body">
-        <div class="task-id text-small"><small>ID: #{{config.task.id}}</small></div>
-        <h1 class="mat-h1 task-title">{{config.task.title}}</h1>
-        <div *ngIf="config.task.tags" class="tags"><span *ngFor="let t of config.task.tags" class="tag" [ngStyle]="{'backgroundColor': t.tag?.color }">{{t.tag?.title}}</span></div>
-
-        <tots-extra-components-task [config]="config" [position]="'top'"></tots-extra-components-task>
-
-        <!--<hos-extra-params-view-task *ngIf="task.data && task.data.extra_params" [task]="task"></hos-extra-params-view-task>-->
-        <div class="task-description">
-            <div><small>Description</small></div>
-            <div [innerHTML]="config.task.caption"></div>
-        </div>
-
-        <tots-extra-components-task [config]="config" [position]="'bottom'"></tots-extra-components-task>
-
-        <!--<hos-checklist-task [task]="task"></hos-checklist-task>
-        <hos-files-task [task]="task"></hos-files-task>-->
+  @if (!isLoading) {
+    <div class="task-body">
+      <div class="task-id text-small"><small>ID: #{{config.task.id}}</small></div>
+      <h1 class="mat-h1 task-title">{{config.task.title}}</h1>
+      @if (config.task.tags) {
+        <div class="tags">@for (t of config.task.tags; track t) {
+          <span class="tag" [ngStyle]="{'backgroundColor': $safeNavigationMigration(t.tag?.color) }">{{t.tag?.title}}</span>
+        }</div>
+      }
+      <tots-extra-components-task [config]="config" [position]="'top'"></tots-extra-components-task>
+      <!--<hos-extra-params-view-task *ngIf="task.data && task.data.extra_params" [task]="task"></hos-extra-params-view-task>-->
+      <div class="task-description">
+        <div><small>Description</small></div>
+        <div [innerHTML]="config.task.caption"></div>
+      </div>
+      <tots-extra-components-task [config]="config" [position]="'bottom'"></tots-extra-components-task>
+      <!--<hos-checklist-task [task]="task"></hos-checklist-task>
+      <hos-files-task [task]="task"></hos-files-task>-->
     </div>
+  }
 </div>

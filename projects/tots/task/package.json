@@ -1,13 +1,13 @@
 {
   "name": "@tots/task",
-  "version": "15.0.2",
+  "version": "22.0.0",
   "peerDependencies": {
-    "@angular/common": "^15.0.0",
-    "@angular/core": "^15.0.0",
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
     "moment": "^2.29.4",
-    "@tots/core": "^15.0.5",
-    "@tots/table": "^15.0.10",
-    "@tots/date-column": "^15.0.1"
+    "@tots/core": "^22.0.0",
+    "@tots/table": "^22.0.0",
+    "@tots/date-column": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

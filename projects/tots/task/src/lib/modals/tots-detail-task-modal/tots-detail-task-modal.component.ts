@@ -1,13 +1,15 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
 import { TotsActionTask } from '../../entities/tots-action-task';
 import { TotsDetailTaskModalConfig } from '../../entities/tots-detail-task-modal-config';
 
 @Component({
-  selector: 'tots-detail-task-modal',
-  templateUrl: './tots-detail-task-modal.component.html',
-  styleUrls: ['./tots-detail-task-modal.component.scss']
+    selector: 'tots-detail-task-modal',
+    templateUrl: './tots-detail-task-modal.component.html',
+    styleUrls: ['./tots-detail-task-modal.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TotsDetailTaskModalComponent {
   isLoading = false;

@@ -1,11 +1,13 @@
-import { Component, Input, ViewContainerRef } from '@angular/core';
+import { Component, Input, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { TotsComponentTask } from '../../entities/tots-component-task';
 import { TotsDetailTaskModalConfig } from '../../entities/tots-detail-task-modal-config';
 
 @Component({
-  selector: 'tots-print-extra-component-task',
-  templateUrl: './print-extra-component-task.component.html',
-  styleUrls: ['./print-extra-component-task.component.css']
+    selector: 'tots-print-extra-component-task',
+    templateUrl: './print-extra-component-task.component.html',
+    styleUrls: ['./print-extra-component-task.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PrintExtraComponentTaskComponent {
   @Input() config!: TotsDetailTaskModalConfig;

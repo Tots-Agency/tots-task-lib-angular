@@ -1,3 +1,7 @@
-<div *ngIf="config.extraActions" class="task-extra-actions">
-    <button *ngFor="let action of config.extraActions" mat-stroked-button (click)="onClickAction(action)" color="primary">{{action.title}}</button>
-</div>
+@if (config.extraActions) {
+  <div class="task-extra-actions">
+    @for (action of config.extraActions; track action) {
+      <button mat-stroked-button (click)="onClickAction(action)" color="primary">{{action.title}}</button>
+    }
+  </div>
+}
